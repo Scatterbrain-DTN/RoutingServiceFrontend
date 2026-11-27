@@ -484,33 +484,37 @@ class DrawerActivity : AppCompatActivity() {
             val prefs = remember { context.dataStore }
 
             LaunchedEffect(false) {
-                val delay = 25
-                Log.v("debug", "waiting $delay seconds before announce")
-                // Give the other device time to come online
-                delay(delay.seconds)
+                try {
+                    val delay = 25
+                    Log.v("debug", "waiting $delay seconds before announce")
+                    // Give the other device time to come online
+                    delay(delay.seconds)
 
-                // check datastore for mac to connect to
-                prefs.data.collect { d ->
-                    val conn = d[stringPreferencesKey("blemac")]
-                    Log.v("debug", "attempting handshake test, mac=$conn")
-                    if (conn != null) {
-                        viewModel.repository.startMeshtastic(
-                            MeshtasticConnectionConfig(
-                                mode = MeshtasticMode.BLUETOOTH,
-                                connection = conn
+                    // check datastore for mac to connect to
+                    prefs.data.collect { d ->
+                        val conn = d[stringPreferencesKey("blemac")]
+                        Log.v("debug", "attempting handshake test, mac=$conn")
+                        if (conn != null) {
+                            viewModel.repository.startMeshtastic(
+                                MeshtasticConnectionConfig(
+                                    mode = MeshtasticMode.BLUETOOTH,
+                                    connection = conn
+                                )
                             )
-                        )
-                        scope.launch {
-                            try {
-                                Log.v("debug", "attempting send packet")
-                                viewModel.repository.syncMeshtastic()
-                            } catch (exc: Exception) {
-                                Log.e("debug", "harness exception: $exc")
-                                exc.printStackTrace()
-                            }
+                            scope.launch {
+                                try {
+                                    Log.v("debug", "attempting send packet")
+                                    viewModel.repository.syncMeshtastic()
+                                } catch (exc: Exception) {
+                                    Log.e("debug", "harness exception: $exc")
+                                    exc.printStackTrace()
+                                }
 
+                            }
                         }
                     }
+                } catch (exc: Exception) {
+                    exc.printStackTrace()
                 }
             }
 
