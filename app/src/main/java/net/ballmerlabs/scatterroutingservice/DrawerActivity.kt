@@ -87,6 +87,7 @@ import net.ballmerlabs.scatterbrainsdk.MeshtasticMode
 import net.ballmerlabs.scatterbrainsdk.PairingStage
 import net.ballmerlabs.scatterbrainsdk.PairingState
 import net.ballmerlabs.scatterbrainsdk.RouterState
+import net.ballmerlabs.scatterbrainsdk.ScatterMessage
 import net.ballmerlabs.scatterbrainsdk.ScatterbrainBroadcastReceiver
 import net.ballmerlabs.scatterroutingservice.ui.ScopeScatterbrainPermissions
 import net.ballmerlabs.scatterroutingservice.ui.apps.AppsView
@@ -103,10 +104,12 @@ import net.ballmerlabs.uscatterbrain.isPassive
 import net.ballmerlabs.uscatterbrain.network.LibsodiumInterface
 import net.ballmerlabs.uscatterbrain.util.initDiskLogging
 import net.ballmerlabs.uscatterbrain.util.logsDir
+import net.ballmerlabs.uscatterbrain.util.toBytes
 import java.io.BufferedOutputStream
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.UUID
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 import javax.inject.Inject
@@ -495,6 +498,13 @@ class DrawerActivity : AppCompatActivity() {
                         val conn = d[stringPreferencesKey("blemac")]
                         Log.v("debug", "attempting handshake test, mac=$conn")
                         if (conn != null) {
+                            viewModel.repository.sendMessage(
+                                ScatterMessage.Builder.newInstance(
+                                    context,
+                                    UUID.randomUUID().toBytes()
+                                ).setApplication("test")
+                                    .build()
+                            )
                             viewModel.repository.startMeshtastic(
                                 MeshtasticConnectionConfig(
                                     mode = MeshtasticMode.BLUETOOTH,
