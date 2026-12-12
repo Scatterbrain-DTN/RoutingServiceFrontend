@@ -11,7 +11,7 @@ plugins {
     id 'com.google.gms.google-services'  // Google Services plugin
 }
 
-apply from: "${rootDir}/ScatterRoutingService/scatterbrainSDK/scripts/version.gradle"
+apply from: "${rootDir}/ScatterRoutingService/scatterbrainSDK/scripts/version.gradle.kts"
 
 android {
 
