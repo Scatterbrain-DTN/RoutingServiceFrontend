@@ -71,6 +71,7 @@ import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import net.ballmerlabs.scatterbrainsdk.ConnectedDevice
 import net.ballmerlabs.scatterbrainsdk.MeshtasticConnectionConfig
 import net.ballmerlabs.scatterbrainsdk.MeshtasticMode
 import net.ballmerlabs.scatterroutingservice.R
@@ -275,6 +276,7 @@ fun MeshtasticSettings(modifier: Modifier = Modifier) {
     val descriptions = stringArrayResource(R.array.meshtastic_descriptions)
     val prefs = context.dataStore
     val scope = rememberCoroutineScope()
+    val connectUpdates by routingServiceViewModel.repository.observeRouterData().observeAsState()
     val enabled by remember {
         prefs.data.map { pref ->
             pref[stringPreferencesKey(settingsEnable)] ?: opts[1]
@@ -288,26 +290,31 @@ fun MeshtasticSettings(modifier: Modifier = Modifier) {
     }
         .collectAsState(modes[0])
 
+//    val connected: String? by remember {
+//        prefs.data.map { pref ->
+//            pref[stringPreferencesKey("blemac")]
+//        }
+//    }.collectAsState(null)
 
-    val connected: String? by remember {
-        prefs.data.map { pref ->
-            pref[stringPreferencesKey("blemac")]
+    var connectedDevices by remember { mutableStateOf<List<ConnectedDevice>>(listOf()) }
+
+    LaunchedEffect(connectUpdates) {
+        try {
+            val devices = routingServiceViewModel.repository.getConnectedDevices()
+            connectedDevices = devices
+        } catch (exc: Exception) {
+            Log.e("debug", "failed to get connected devices: $exc")
+            connectedDevices = listOf()
         }
-    }.collectAsState(null)
+    }
 
 
     Column(modifier = Modifier.fillMaxWidth()) {
-        val mac = connected
-        if (mac != null) {
-            val isConnected = routingServiceViewModel.isConnected(mac)
+        for (device in connectedDevices) {
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(8.dp)) {
-                    Text("Enabled device: $mac", style = MaterialTheme.typography.titleMedium)
-                    if (isConnected) {
-                        Badge { Text("connected") }
-                    } else {
-                        Button(onClick = {}) { Text("Connect") }
-                    }
+                    Text("Device: ${device.name}", style = MaterialTheme.typography.titleMedium)
+                    Badge { Text("connected") }
                 }
             }
         }
