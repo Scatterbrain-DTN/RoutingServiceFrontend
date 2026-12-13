@@ -35,10 +35,7 @@ android {
                 )
             }
         }
-        ksp {
-            arg("room.incremental", "true")
-            arg("room.schemaLocation", "$projectDir/schemas")
-        }
+
 
         versionName = projectVersionName
 
@@ -186,6 +183,10 @@ dependencies {
 kotlin {
     compilerOptions {
         freeCompilerArgs.add("-Xstring-concat=inline")
+    }
+    ksp {
+        arg("room.incremental", "true")
+        arg("room.schemaLocation", "$projectDir/schemas")
     }
 }
 

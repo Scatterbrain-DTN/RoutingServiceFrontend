@@ -27,6 +27,7 @@ import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Badge
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
@@ -55,6 +56,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.booleanPreferencesKey
@@ -287,7 +289,28 @@ fun MeshtasticSettings(modifier: Modifier = Modifier) {
         .collectAsState(modes[0])
 
 
+    val connected: String? by remember {
+        prefs.data.map { pref ->
+            pref[stringPreferencesKey("blemac")]
+        }
+    }.collectAsState(null)
+
+
     Column(modifier = Modifier.fillMaxWidth()) {
+        val mac = connected
+        if (mac != null) {
+            val isConnected = routingServiceViewModel.isConnected(mac)
+            Card(modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.padding(8.dp)) {
+                    Text("Enabled device: $mac", style = MaterialTheme.typography.titleMedium)
+                    if (isConnected) {
+                        Badge { Text("connected") }
+                    } else {
+                        Button(onClick = {}) { Text("Connect") }
+                    }
+                }
+            }
+        }
         Button(onClick = {
             scope.launch(Dispatchers.IO) {
                 try {

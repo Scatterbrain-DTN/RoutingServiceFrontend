@@ -1,5 +1,8 @@
 package net.ballmerlabs.scatterroutingservice
 
+import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothManager
+import android.bluetooth.BluetoothProfile
 import android.content.Context
 import android.net.wifi.WifiManager
 import android.os.ParcelUuid
@@ -45,6 +48,7 @@ class RoutingServiceViewModel @Inject constructor(
     val datastore: UiDatastore,
     val desktopObserver: DesktopObserver,
     val wifiManager: WifiManager,
+    val bluetoothAdapter: BluetoothManager
 
 ) : AndroidViewModel(application) {
 
@@ -56,6 +60,16 @@ class RoutingServiceViewModel @Inject constructor(
 
     fun observeAdapterState(): LiveData<BluetoothState> {
         return uiBroadcastReceiver.liveData
+    }
+
+    fun isConnected(mac: String): Boolean {
+        try {
+            val gattDevices = bluetoothAdapter.getConnectedDevices(BluetoothProfile.GATT)
+            return gattDevices.any { v -> v.address == mac }
+        } catch (exc: SecurityException) {
+            return false
+        }
+
     }
 
     fun getPermissions(identity: UUID): LiveData<List<NamePackage>> {
