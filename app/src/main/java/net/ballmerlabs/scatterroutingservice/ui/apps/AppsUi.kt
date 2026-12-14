@@ -314,7 +314,7 @@ fun MeshtasticSettings(modifier: Modifier = Modifier) {
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(8.dp)) {
                     Text("Device: ${device.name}", style = MaterialTheme.typography.titleMedium)
-                    Badge { Text("connected") }
+                    Badge { Text(device.state.humanReadableName()) }
                 }
             }
         }
