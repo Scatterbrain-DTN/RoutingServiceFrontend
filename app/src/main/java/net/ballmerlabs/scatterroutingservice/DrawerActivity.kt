@@ -474,8 +474,8 @@ class DrawerActivity : AppCompatActivity() {
         wizardViewModel.onBattery = { ignoreBatteryOptimizations() }
 
         setContent {
-            val viewModel: RoutingServiceViewModel =
-                androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel()
+//            val viewModel: RoutingServiceViewModel =
+//                hiltViewModel()
 
             val controller = rememberNavController()
             HandleDesktopImport(navController = controller)
@@ -483,50 +483,50 @@ class DrawerActivity : AppCompatActivity() {
             val state = model.repository.observeRouterState().value
 
             val scope = rememberCoroutineScope()
-            val context = LocalContext.current
-            val prefs = remember { context.dataStore }
+//            val context = LocalContext.current
+//            val prefs = remember { context.dataStore }
 
-            LaunchedEffect(false) {
-                try {
-                    val delay = 25
-                    Log.v("debug", "waiting $delay seconds before announce")
-                    // Give the other device time to come online
-                    delay(delay.seconds)
-
-                    // check datastore for mac to connect to
-                    prefs.data.collect { d ->
-                        val conn = d[stringPreferencesKey("blemac")]
-                        Log.v("debug", "attempting handshake test, mac=$conn")
-                        if (conn != null) {
-                            viewModel.repository.sendMessage(
-                                ScatterMessage.Builder.newInstance(
-                                    context,
-                                    UUID.randomUUID().toBytes()
-                                ).setApplication("test")
-                                    .build()
-                            )
-                            viewModel.repository.startMeshtastic(
-                                MeshtasticConnectionConfig(
-                                    mode = MeshtasticMode.BLUETOOTH,
-                                    connection = conn
-                                )
-                            )
-                            scope.launch {
-                                try {
-                                    Log.v("debug", "attempting send packet")
-                                    viewModel.repository.syncMeshtastic()
-                                } catch (exc: Exception) {
-                                    Log.e("debug", "harness exception: $exc")
-                                    exc.printStackTrace()
-                                }
-
-                            }
-                        }
-                    }
-                } catch (exc: Exception) {
-                    exc.printStackTrace()
-                }
-            }
+//            LaunchedEffect(false) {
+//                try {
+//                    val delay = 25
+//                    Log.v("debug", "waiting $delay seconds before announce")
+//                    // Give the other device time to come online
+//                    delay(delay.seconds)
+//
+//                    // check datastore for mac to connect to
+//                    prefs.data.collect { d ->
+//                        val conn = d[stringPreferencesKey("blemac")]
+//                        Log.v("debug", "attempting handshake test, mac=$conn")
+//                        if (conn != null) {
+//                            viewModel.repository.sendMessage(
+//                                ScatterMessage.Builder.newInstance(
+//                                    context,
+//                                    UUID.randomUUID().toBytes()
+//                                ).setApplication("test")
+//                                    .build()
+//                            )
+//                            viewModel.repository.startMeshtastic(
+//                                MeshtasticConnectionConfig(
+//                                    mode = MeshtasticMode.BLUETOOTH,
+//                                    connection = conn
+//                                )
+//                            )
+//                            scope.launch {
+//                                try {
+//                                    Log.v("debug", "attempting send packet")
+//                                    viewModel.repository.syncMeshtastic()
+//                                } catch (exc: Exception) {
+//                                    Log.e("debug", "harness exception: $exc")
+//                                    exc.printStackTrace()
+//                                }
+//
+//                            }
+//                        }
+//                    }
+//                } catch (exc: Exception) {
+//                    exc.printStackTrace()
+//                }
+//            }
 
             ScatterbrainTheme {
                 val pairingState by model.repository.observePairingAttempts().observeAsState(

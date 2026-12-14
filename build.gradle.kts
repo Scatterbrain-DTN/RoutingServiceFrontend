@@ -47,6 +47,7 @@ plugins {
     signing
     id("io.github.gradle-nexus.publish-plugin") version "2.0.0"
     id("org.jetbrains.kotlin.plugin.compose") version "2.4.0" apply false // this version matches your Kotlin version
+    id("org.jetbrains.kotlin.plugin.serialization") version "2.4.0" apply false
 }
 
 allprojects {

@@ -304,8 +304,6 @@ fun MeshtasticSettings(modifier: Modifier = Modifier) {
         }
     }
 
-
-    HorizontalDivider()
     Column(modifier = Modifier.fillMaxWidth()) {
         Text("Connected devices:", style = MaterialTheme.typography.titleMedium)
         if (connectedDevices.isEmpty()) {
