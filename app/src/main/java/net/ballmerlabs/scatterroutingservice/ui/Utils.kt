@@ -34,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -83,11 +84,12 @@ inline fun <reified T> SharedPreferences.observeAsState(key: String, initial: T)
 
 data class SbSettingsList(
     private val items: MutableMap<@Composable ColumnScope.() -> Unit, Modifier> = mutableMapOf(),
+    private val titleStyle: TextStyle
 ) {
     fun item(name: String, item: @Composable ColumnScope.() -> Unit): SbSettingsList = apply {
         items[
             {
-                Text(name, style = MaterialTheme.typography.titleLarge)
+                Text(name, style = titleStyle)
                 item()
             }
         ] = Modifier

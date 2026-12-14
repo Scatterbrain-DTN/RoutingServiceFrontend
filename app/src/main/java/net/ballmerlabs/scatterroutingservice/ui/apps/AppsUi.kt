@@ -571,7 +571,7 @@ fun ToggleView(modifier: Modifier = Modifier) {
 
 @Composable
 fun AppsView(modifier: Modifier = Modifier) {
-    var items = SbSettingsList()
+    var items = SbSettingsList(titleStyle = MaterialTheme.typography.headlineSmall)
         .item("Desktop settings") {
             ToggleView(modifier = Modifier.fillMaxWidth())
         }

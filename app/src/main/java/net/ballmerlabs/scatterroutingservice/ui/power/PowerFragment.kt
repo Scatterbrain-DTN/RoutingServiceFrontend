@@ -330,7 +330,7 @@ fun PowerToggle() {
         listHeight = 200.dp
     }
 
-    SbSettingsList()
+    SbSettingsList(titleStyle = MaterialTheme.typography.titleLarge)
         .item(modifier = Modifier.onGloballyPositioned { coords ->
             blockHeight = coords.size.height
         }) {
