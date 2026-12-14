@@ -3,6 +3,7 @@ package net.ballmerlabs.scatterroutingservice.ui.apps
 import android.graphics.Mesh
 import android.util.Log
 import android.util.Patterns
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -312,7 +313,9 @@ fun MeshtasticSettings(modifier: Modifier = Modifier) {
         }
         for ((name, _, _, state) in connectedDevices) {
             Card(modifier = Modifier.fillMaxWidth()) {
-                Column(modifier = Modifier.padding(8.dp).fillMaxWidth()) {
+                Column(modifier = Modifier
+                    .padding(8.dp)
+                    .fillMaxWidth()) {
                     Text("Device: $name", style = MaterialTheme.typography.titleMedium)
                   Row(
                       verticalAlignment = Alignment.CenterVertically,
@@ -327,6 +330,7 @@ fun MeshtasticSettings(modifier: Modifier = Modifier) {
                                       routingServiceViewModel.repository.syncMeshtastic()
                                   } catch (exc: Exception) {
                                       Log.e("debug", "failed to send: $exc")
+                                      Toast.makeText(context, "Failed to sync: $exc", Toast.LENGTH_SHORT).show()
                                   }
                               }
                           }) {
@@ -435,6 +439,7 @@ fun TcpConnectMode(modifier: Modifier = Modifier) {
     val controller = rememberTextFieldState()
     val viewModel: RoutingServiceViewModel = hiltViewModel()
     val scope = rememberCoroutineScope()
+    val ctx = LocalContext.current
     val url = controller.text.isEmpty() || Patterns.WEB_URL.matcher(controller.text.toString()).matches()
     Row(modifier = modifier) {
         OutlinedTextField(
@@ -450,12 +455,17 @@ fun TcpConnectMode(modifier: Modifier = Modifier) {
 
         Button(onClick = {
             scope.launch {
-                viewModel.repository.startMeshtastic(
-                    MeshtasticConnectionConfig(
-                        mode = MeshtasticMode.TCP,
-                        connection = controller.text.toString()
+                try {
+                    viewModel.repository.startMeshtastic(
+                        MeshtasticConnectionConfig(
+                            mode = MeshtasticMode.TCP,
+                            connection = controller.text.toString()
+                        )
                     )
-                )
+                } catch (exc: Exception) {
+                    exc.printStackTrace()
+                    Toast.makeText(ctx, "Failed to connect: $exc", Toast.LENGTH_LONG).show()
+                }
             }
         }) { Text("Connect") }
     }
@@ -491,6 +501,7 @@ fun BleDevice(device: RxBleDevice, modifier: Modifier = Modifier) {
                 } catch (exc: Exception) {
                     exc.printStackTrace()
                     Log.e("debug", "failed to connect: $exc")
+                    Toast.makeText(context, "Failed to connect: $exc", Toast.LENGTH_LONG).show()
                 }
             }
         }) { Text("Connect") }
@@ -505,7 +516,9 @@ fun MeshtasticModeBle(modifier: Modifier = Modifier) {
         Text("No meshtastic devices available", style = MaterialTheme.typography.titleMedium)
     } else {
         Text("${devices?.size} Meshtastic devices available", style = MaterialTheme.typography.titleMedium)
-        Column(modifier = modifier.heightIn(max = 200.dp).verticalScroll(rememberScrollState())) {
+        Column(modifier = modifier
+            .heightIn(max = 200.dp)
+            .verticalScroll(rememberScrollState())) {
             for (device in devices ?: listOf()) {
                 BleDevice(device)
             }
