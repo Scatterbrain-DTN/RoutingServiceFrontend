@@ -50,6 +50,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -290,12 +291,6 @@ fun MeshtasticSettings(modifier: Modifier = Modifier) {
     }
         .collectAsState(modes[0])
 
-//    val connected: String? by remember {
-//        prefs.data.map { pref ->
-//            pref[stringPreferencesKey("blemac")]
-//        }
-//    }.collectAsState(null)
-
     var connectedDevices by remember { mutableStateOf<List<ConnectedDevice>>(listOf()) }
 
     LaunchedEffect(connectUpdates) {
@@ -314,7 +309,7 @@ fun MeshtasticSettings(modifier: Modifier = Modifier) {
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(8.dp)) {
                     Text("Device: $name", style = MaterialTheme.typography.titleMedium)
-                    Badge { Text(state.humanReadableName()) }
+                    Badge { Text(state.humanReadableName(), color = Color(state.color())) }
                 }
             }
         }
