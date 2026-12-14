@@ -30,6 +30,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
@@ -304,7 +305,12 @@ fun MeshtasticSettings(modifier: Modifier = Modifier) {
     }
 
 
+    HorizontalDivider()
     Column(modifier = Modifier.fillMaxWidth()) {
+        Text("Connected devices:", style = MaterialTheme.typography.titleMedium)
+        if (connectedDevices.isEmpty()) {
+            Text("No connected devices")
+        }
         for ((name, _, _, state) in connectedDevices) {
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(8.dp).fillMaxWidth()) {
@@ -332,11 +338,12 @@ fun MeshtasticSettings(modifier: Modifier = Modifier) {
         }
 
     }
+    HorizontalDivider()
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Text("Message handling")
+        Text("Message handling", style = MaterialTheme.typography.titleMedium)
         for ((option, desc) in opts.zip(descriptions)) {
             Row(
                 modifier = Modifier.selectable(
@@ -374,7 +381,7 @@ fun MeshtasticSettings(modifier: Modifier = Modifier) {
             }
         }
 
-        Text("Connection mode")
+        Text("Connection mode", style = MaterialTheme.typography.titleMedium)
         for (option in modes) {
             Row(
                 modifier = Modifier.selectable(
@@ -401,6 +408,7 @@ fun MeshtasticSettings(modifier: Modifier = Modifier) {
                 )
             }
         }
+        HorizontalDivider()
         if (mode == "ble") {
             MeshtasticModeBle()
         } else {
@@ -481,10 +489,14 @@ fun BleDevice(device: RxBleDevice, modifier: Modifier = Modifier) {
 fun MeshtasticModeBle(modifier: Modifier = Modifier) {
     val viewModel: RoutingServiceViewModel = hiltViewModel()
     val devices by viewModel.bleScan(LocalContext.current).observeAsState()
-    Text("got devices ${devices?.size}")
-    Column(modifier = modifier.heightIn(max = 200.dp).verticalScroll(rememberScrollState())) {
-        for (device in devices ?: listOf()) {
-            BleDevice(device)
+    if (devices?.isEmpty()?:true) {
+        Text("No meshtastic devices available", style = MaterialTheme.typography.titleMedium)
+    } else {
+        Text("${devices?.size} Meshtastic devices available", style = MaterialTheme.typography.titleMedium)
+        Column(modifier = modifier.heightIn(max = 200.dp).verticalScroll(rememberScrollState())) {
+            for (device in devices ?: listOf()) {
+                BleDevice(device)
+            }
         }
     }
 }
@@ -559,7 +571,6 @@ fun ToggleView(modifier: Modifier = Modifier) {
 
 @Composable
 fun AppsView(modifier: Modifier = Modifier) {
-    val state = rememberScrollState()
     var items = SbSettingsList()
         .item("Desktop settings") {
             ToggleView(modifier = Modifier.fillMaxWidth())

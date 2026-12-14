@@ -87,7 +87,7 @@ data class SbSettingsList(
     fun item(name: String, item: @Composable ColumnScope.() -> Unit): SbSettingsList = apply {
         items[
             {
-                Text(name, style = MaterialTheme.typography.titleMedium)
+                Text(name, style = MaterialTheme.typography.titleLarge)
                 item()
             }
         ] = Modifier
