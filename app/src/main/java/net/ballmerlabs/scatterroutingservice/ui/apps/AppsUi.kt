@@ -310,11 +310,11 @@ fun MeshtasticSettings(modifier: Modifier = Modifier) {
 
 
     Column(modifier = Modifier.fillMaxWidth()) {
-        for (device in connectedDevices) {
+        for ((name, _, _, state) in connectedDevices) {
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(8.dp)) {
-                    Text("Device: ${device.name}", style = MaterialTheme.typography.titleMedium)
-                    Badge { Text(device.state.humanReadableName()) }
+                    Text("Device: $name", style = MaterialTheme.typography.titleMedium)
+                    Badge { Text(state.humanReadableName()) }
                 }
             }
         }
