@@ -175,11 +175,14 @@ fun ScopeScatterbrainPermissions(
 
     val model: RoutingServiceViewModel = hiltViewModel()
 
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN) {
+        permissions.add(Manifest.permission.ACCESS_LOCAL_NETWORK)
+    }
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         for (x in listOf(
             Manifest.permission.BLUETOOTH_SCAN,
             Manifest.permission.BLUETOOTH_CONNECT,
-            Manifest.permission.BLUETOOTH_ADVERTISE
+            Manifest.permission.BLUETOOTH_ADVERTISE,
         )) {
             permissions.add(x)
         }
@@ -226,6 +229,7 @@ fun ScopeScatterbrainPermissions(
 
                 Manifest.permission.BLUETOOTH_CONNECT -> "The BLUETOOTH_CONNECT permission is used to connect to Scatterbrain peers in the background using BLE"
                 Manifest.permission.BLUETOOTH_ADVERTISE -> "The BLUETOOTH_ADVERTISE permission is used to broadcast an anonymous id that nearby devices can connect to"
+                Manifest.permission.ACCESS_LOCAL_NETWORK -> "The ACCESS_LOCAL_NETWORK permission is required to commuicate with meshtastic hardware"
                 else -> p
             }
         },

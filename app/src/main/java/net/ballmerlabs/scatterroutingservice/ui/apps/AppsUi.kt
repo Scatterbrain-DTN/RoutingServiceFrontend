@@ -440,7 +440,7 @@ fun TcpConnectMode(modifier: Modifier = Modifier) {
         OutlinedTextField(
             state = controller,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
-            placeholder = { Text("127.0.0.1:8000") },
+            placeholder = { Text("127.0.0.1:4403") },
             supportingText = {
                 if (!url) {
                     Text("Please enter a valid hostname")
@@ -453,7 +453,7 @@ fun TcpConnectMode(modifier: Modifier = Modifier) {
                 viewModel.repository.startMeshtastic(
                     MeshtasticConnectionConfig(
                         mode = MeshtasticMode.TCP,
-                        connection = url.toString()
+                        connection = controller.text.toString()
                     )
                 )
             }
