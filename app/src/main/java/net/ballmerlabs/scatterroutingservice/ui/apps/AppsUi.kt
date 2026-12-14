@@ -30,6 +30,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -319,16 +320,29 @@ fun MeshtasticSettings(modifier: Modifier = Modifier) {
                       modifier = Modifier.fillMaxWidth()
                   ) {
                       Badge { Text(state.humanReadableName(), color = Color(state.color())) }
-                      TextButton(onClick = {
-                          scope.launch(Dispatchers.IO) {
-                              try {
-                                  routingServiceViewModel.repository.syncMeshtastic()
-                              } catch (exc: Exception) {
-                                  Log.e("debug", "failed to send: $exc")
+                      Column() {
+                          ElevatedButton(onClick = {
+                              scope.launch(Dispatchers.IO) {
+                                  try {
+                                      routingServiceViewModel.repository.syncMeshtastic()
+                                  } catch (exc: Exception) {
+                                      Log.e("debug", "failed to send: $exc")
+                                  }
                               }
+                          }) {
+                              Text("Manual sync")
                           }
-                      }) {
-                          Text("Manual sync")
+                          TextButton(onClick = {
+                              scope.launch(Dispatchers.IO) {
+                                  try {
+                                      routingServiceViewModel.repository.disconnectMeshtastic()
+                                  } catch (exc: Exception) {
+                                      Log.e("debug", "failed to disconnect: $exc")
+                                  }
+                              }
+                          }) {
+                              Text("Disconnect")
+                          }
                       }
                   }
                 }
