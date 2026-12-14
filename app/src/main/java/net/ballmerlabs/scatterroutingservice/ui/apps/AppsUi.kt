@@ -307,23 +307,30 @@ fun MeshtasticSettings(modifier: Modifier = Modifier) {
     Column(modifier = Modifier.fillMaxWidth()) {
         for ((name, _, _, state) in connectedDevices) {
             Card(modifier = Modifier.fillMaxWidth()) {
-                Column(modifier = Modifier.padding(8.dp)) {
+                Column(modifier = Modifier.padding(8.dp).fillMaxWidth()) {
                     Text("Device: $name", style = MaterialTheme.typography.titleMedium)
-                    Badge { Text(state.humanReadableName(), color = Color(state.color())) }
+                  Row(
+                      verticalAlignment = Alignment.CenterVertically,
+                      horizontalArrangement = Arrangement.SpaceBetween,
+                      modifier = Modifier.fillMaxWidth()
+                  ) {
+                      Badge { Text(state.humanReadableName(), color = Color(state.color())) }
+                      TextButton(onClick = {
+                          scope.launch(Dispatchers.IO) {
+                              try {
+                                  routingServiceViewModel.repository.syncMeshtastic()
+                              } catch (exc: Exception) {
+                                  Log.e("debug", "failed to send: $exc")
+                              }
+                          }
+                      }) {
+                          Text("Manual sync")
+                      }
+                  }
                 }
             }
         }
-        Button(onClick = {
-            scope.launch(Dispatchers.IO) {
-                try {
-                    routingServiceViewModel.repository.syncMeshtastic()
-                } catch (exc: Exception) {
-                    Log.e("debug", "failed to send: $exc")
-                }
-            }
-        }) {
-            Text("Manual sync")
-        }
+
     }
     Column(
         modifier = modifier.fillMaxWidth(),
