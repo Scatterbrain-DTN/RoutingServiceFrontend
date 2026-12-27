@@ -24,7 +24,7 @@ android {
         applicationId = "net.ballmerlabs.scatterroutingservice"
         minSdkVersion(26)
         targetSdkVersion(37)
-        versionCode = 107
+        versionCode = 108
         compileSdk = 37
 
         javaCompileOptions {
