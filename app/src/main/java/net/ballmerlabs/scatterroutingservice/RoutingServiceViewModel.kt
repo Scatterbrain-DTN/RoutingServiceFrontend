@@ -1,6 +1,5 @@
 package net.ballmerlabs.scatterroutingservice
 
-import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothManager
 import android.bluetooth.BluetoothProfile
 import android.content.Context
@@ -19,9 +18,6 @@ import com.polidea.rxandroidble2.scan.ScanSettings
 import dagger.hilt.android.lifecycle.HiltViewModel
 import io.reactivex.BackpressureStrategy
 import io.reactivex.Flowable
-import io.reactivex.Observable
-import io.reactivex.disposables.Disposable
-import io.reactivex.schedulers.Schedulers
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -35,7 +31,6 @@ import net.ballmerlabs.scatterroutingservice.ui.DesktopObserver
 import net.ballmerlabs.scatterroutingservice.ui.debug.LogObserver
 import net.ballmerlabs.uscatterbrain.util.scatterLog
 import java.util.UUID
-import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
 

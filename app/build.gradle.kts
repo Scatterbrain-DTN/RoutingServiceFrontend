@@ -1,6 +1,4 @@
 import org.gradle.internal.extensions.core.extra
-import org.gradle.kotlin.dsl.provideDelegate
-import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     id("com.android.application")

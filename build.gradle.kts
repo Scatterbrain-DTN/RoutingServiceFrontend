@@ -1,10 +1,4 @@
 import org.gradle.internal.extensions.core.extra
-import org.gradle.kotlin.dsl.apply
-import org.gradle.kotlin.dsl.extra
-import org.gradle.kotlin.dsl.invoke
-import org.gradle.kotlin.dsl.version
-import org.gradle.kotlin.dsl.`maven-publish`
-import org.gradle.kotlin.dsl.signing
 
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 buildscript {
