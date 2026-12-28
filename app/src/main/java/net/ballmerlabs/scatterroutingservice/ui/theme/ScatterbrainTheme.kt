@@ -19,12 +19,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 
-private val DarkColorSchemeOld = darkColorScheme(
-    primary = Purple80,
-    secondary = cyanSecondary,
-    tertiary = cyanSecondary,
-)
-
 private val DarkColorScheme = darkColorScheme(
     primary = brightTeal,
     secondary = brightAntiTeal,
@@ -97,22 +91,8 @@ private val LightColorScheme = lightColorScheme(
 )
 
 //attempt3
-private val LightColorScheme3 = lightColorScheme(
-    primary = Color(0xff9C2468),
-    secondary = Color(0xff24689C),
-    tertiary = Color(0xFF689C24),
-    onSecondary = Color.White,
-)
 
 // attempt2
-private val LightColorScheme2 = lightColorScheme(
-    primary = Color(0xFF57A857),
-    secondary = Color(0xff5780A8),
-    tertiary = Color(0xFFA857A8),
-    tertiaryContainer = Color(0xffb7fffd),
-    onSecondary = Color.White,
-    onSecondaryContainer = Color.White,
-)
 
 /* attempt1
 private val LightColorScheme = lightColorScheme(

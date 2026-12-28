@@ -150,7 +150,6 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
-    implementation(libs.material)
     implementation(libs.androidx.activity.ktx)
     implementation(libs.fragment.ktx)
     implementation(libs.kotlin.bip39)
@@ -161,7 +160,6 @@ dependencies {
     implementation(libs.android.identicons)
     implementation(libs.google.firebase.crashlytics)
     implementation(libs.androidx.startup.runtime)
-    implementation(libs.androidx.preference.ktx)
     implementation(libs.accompanist.permissions)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.room.runtime)
@@ -172,7 +170,6 @@ dependencies {
     //implementation "androidx.graphics:graphics-shapes:1.0.0-beta01"
 
     // Room
-    implementation(libs.room.runtime)
     ksp(libs.room.compiler)
     ksp(libs.kotlin.metadata.jvm)
     implementation(libs.room.ktx)

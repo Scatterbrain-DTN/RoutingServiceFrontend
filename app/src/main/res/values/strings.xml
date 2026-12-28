@@ -2,30 +2,6 @@
     <string name="app_name">Scatterbrain Router</string>
     <string name="enable_disable">Toggle power state</string>
 
-    <!-- Preference Titles -->
-    <string name="power_header">Power Management</string>
-    <string name="general_header">General</string>
-
-    <!-- General Preferences -->
-    <string name="identity_share_title">Identity share cap</string>
-    <string name="message_share_title">Message share cap</string>
-    <string name="incognito_title">Incognito mode</string>
-    <string name="sizecap_title">Datastore max size (MB)</string>
-
-    <!-- Power Preferences -->
-    <string name="power_mode_title">Power saving mode</string>
-    <string-array name="power_modes">
-        <item>Active</item>
-        <item>Opportunistic</item>
-        <item>Passive</item>
-    </string-array>
-
-    <string-array name="power_modes_vals">
-        <item>@string/powersave_active</item>
-        <item>@string/powersave_opportunistic</item>
-        <item>@string/powersave_passive</item>
-    </string-array>
-
     <string name="pref_enabled">power_enabled</string>
 
     <!-- identity -->
@@ -34,8 +10,6 @@
     <!-- location -->
 
     <string name="pref_optout_crashlytics">optOutCrashlytics</string>
-    <string name="pref_enable_crashlytics_title">Opt-out of crash reporting spyware</string>
-    <string name="pref_enable_crashlyting_desc">Crashlytics helps me debug issues with scatterbrain, but requires sending data to google. A restart is required to disable after enabling.</string>
 
     <string name="purge_title">Are you sure you want to continue?</string>
 

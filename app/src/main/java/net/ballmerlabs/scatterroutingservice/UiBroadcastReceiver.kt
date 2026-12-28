@@ -32,9 +32,6 @@ class UiBroadcastReceiver @Inject constructor(
 
     val liveData = MutableLiveData(convertState(manager?.adapter?.state))
 
-    val state: BluetoothState
-        get() = convertState(manager?.adapter?.state)
-
     private val intentFilter = IntentFilter()
             .apply {
                 addAction(BluetoothAdapter.ACTION_STATE_CHANGED)

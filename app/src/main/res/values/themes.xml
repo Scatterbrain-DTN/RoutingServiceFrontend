@@ -15,10 +15,6 @@
         <!-- Customize your theme here. -->
     </style>
 
-    <style name="AppBottomSheetDialogTheme" parent="Theme.MaterialComponents.BottomSheetDialog">
-
-    </style>
-
     <style name="Theme.RoutingServiceFrontend.AppBarOverlay" parent="Theme.MaterialComponents.DayNight.NoActionBar" />
 
 </resources>

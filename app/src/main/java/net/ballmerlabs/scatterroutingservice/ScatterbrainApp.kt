@@ -12,6 +12,5 @@ class ScatterbrainApp  @Inject constructor(
         return EntryPoints.get(this, ScatterbrainModule::class.java)
     }
     companion object {
-        const val UI_PREFS = "ui-prefs"
     }
 }

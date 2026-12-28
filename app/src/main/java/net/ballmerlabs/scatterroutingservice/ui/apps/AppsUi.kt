@@ -363,13 +363,7 @@ fun MeshtasticSettings(modifier: Modifier = Modifier) {
                         scope.launch {
                             prefs.edit { prefs ->
                                 if (option != "disabled") {
-//                                    if (routingServiceViewModel.repository.startMeshtastic(
-//                                            MeshtasticConnectionConfig(
-//                                                mode = MeshtasticMode.BLUETOOTH
-//                                            )
-//                                        )) {
                                     prefs[stringPreferencesKey(settingsEnable)] = option
-//                                    }
                                 } else {
                                     prefs[stringPreferencesKey(settingsEnable)] = option
                                 }
