@@ -106,6 +106,7 @@ android {
 //        disable "JvmStaticProvidesInObjectDetector", "FieldSiteTargetOnQualifierAnnotation", "ModuleCompanionObjects", "ModuleCompanionObjectsNotInModuleParent"
 //    }
     compileSdk = 37
+    compileSdkMinor = 1 // required by Compose 1.13
 }
 
 composeCompiler {

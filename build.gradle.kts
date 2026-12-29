@@ -2,9 +2,9 @@ import org.gradle.internal.extensions.core.extra
 
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 buildscript {
-    val kotlin_version: String by extra( "2.4.0")
-    val compose_version: String by extra("1.10.2")
-    val hilt_version: String by extra("2.59.2")
+    val kotlin_version: String by extra( "2.5.0")
+    val compose_version: String by extra("1.13.1")
+    val hilt_version: String by extra("2.61")
 //    rootProject.set("publishable", true)
     repositories {
         google()
@@ -15,7 +15,7 @@ buildscript {
         }
     }
     dependencies {
-        val nav_version = "2.9.6"
+        val nav_version = "2.10.2"
         classpath(libs.gradle)
         classpath("androidx.navigation:navigation-safe-args-gradle-plugin:$nav_version")
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version")
@@ -34,14 +34,14 @@ buildscript {
 }
 
 plugins {
-    id("com.google.devtools.ksp") version  "2.3.9" apply false
-    id("org.jetbrains.kotlin.android") version "2.4.0" apply false
-    id("org.jetbrains.kotlin.jvm") version "2.4.0" apply false
+    id("com.google.devtools.ksp") version  "2.3.16" apply false
+    id("org.jetbrains.kotlin.android") version "2.5.0" apply false
+    id("org.jetbrains.kotlin.jvm") version "2.5.0" apply false
     `maven-publish`
     signing
     id("io.github.gradle-nexus.publish-plugin") version "2.0.0"
-    id("org.jetbrains.kotlin.plugin.compose") version "2.4.0" apply false // this version matches your Kotlin version
-    id("org.jetbrains.kotlin.plugin.serialization") version "2.4.0" apply false
+    id("org.jetbrains.kotlin.plugin.compose") version "2.5.0" apply false // this version matches your Kotlin version
+    id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0" apply false
 }
 
 allprojects {
